@@ -1,52 +1,55 @@
-# Template
+# Three.js Course
 
-A decoupled app: a Laravel API (`backend/`) and a Next.js SPA (`frontend/`).
+مشروع تعليمي: كل صفحة فيه درس أو تجربة بـ Three.js و GSAP. الصفحة الرئيسية بتعرض لينكات لكل الدروس.
 
-Starting a new project from this template? See [SETUP.md](./SETUP.md).
-
-## Docs
-
-- [Authentication](./docs/authentication.md) — cookie-based SPA auth via Laravel
-  Sanctum, how the frontend and backend talk to each other, running locally.
-- [Password reset](./docs/password-reset.md) — forgot/reset password flow built on
-  Laravel's password broker.
-- [Authorization](./docs/authorization.md) — roles/permissions via
-  spatie/laravel-permission, adding new ones, the frontend/backend enforcement
-  boundary.
-- [Media](./docs/media.md) — file uploads via spatie/laravel-medialibrary, currently
-  wired up for user avatars.
-- [API error handling](./docs/api-error-handling.md) — one consistent JSON error
-  shape across the whole API, and why `APP_DEBUG` matters more than it looks like
-  it should.
-- [Production readiness](./docs/production-readiness.md) — per-record
-  authorization via Policies, general API rate limiting, and moving off SQLite.
-- [Data fetching](./docs/data-fetching.md) — TanStack Query for caching,
-  dedup, and refetch-on-focus instead of hand-rolled `useEffect` fetching.
-- [Forms](./docs/forms.md) — react-hook-form + zod instead of manual `useState`
-  per field, with server-side validation errors rendered through the same path
-  as client-side ones.
-- [Layout](./docs/layout.md) — a shared header with a user menu and logout,
-  instead of each page rendering its own nav.
-- [UI components](./docs/ui-components.md) — shadcn/ui for Toast, DropdownMenu,
-  and Form primitives layered on the existing react-hook-form + zod setup, plus
-  what its init step broke and how it was fixed.
-- [i18n](./docs/i18n.md) — translatable data fields (`TranslatableInput`,
-  JSON columns keyed by locale) and translated dashboard UI strings, en/ar.
-- [Theming](./docs/theming.md) — dark/light mode via `next-themes`, and
-  keeping new components dark-mode-compatible for free via design tokens.
-
-## Quick start
+## التشغيل
 
 ```bash
-# backend
-cd backend
-php artisan migrate --seed
-php artisan serve --port=8000
-
-# frontend (separate terminal)
 cd frontend
-npm run dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Visit `http://localhost:3000/register` to create an account, or use the seeded
-`test@example.com` user (role `user`).
+## درس جديد
+
+```bash
+cd frontend
+npm run new-lesson -- gsap-basics "GSAP Basics"
+```
+الأمر ده بيعمل الفولدر `src/app/lessons/02-gsap-basics/` وبيضيفه للصفحة الرئيسية.
+
+## شكل كل درس
+
+| الملف | فيه إيه |
+|---|---|
+| `lesson.ts` | العنوان والهدف والخطوات (بتظهر في اللوحة الجانبية) |
+| `scene.tsx` | الكود. الكومنتات مرقمة `// 1.` `// 2.` بنفس ترتيب الخطوات |
+| `NOTES.md` | الهدف، الخطوات، الكود المهم، ليه، غلطاتك، أسئلة مراجعة |
+| `page.tsx` | ثابت، مش محتاج تلمسه |
+
+## طريقة المذاكرة
+
+1. اكتب الكود في `scene.tsx`، وكل خطوة عليها كومنت مرقم.
+2. اكتب الخطوات في `lesson.ts`، كل خطوة سطر واحد.
+3. املأ `NOTES.md`، أو قول لـ Claude "لخص الدرس".
+4. انقل سطر الخطوات لملف [CHEATSHEET.md](./CHEATSHEET.md).
+5. اعمل commit باسم الدرس.
+6. للمراجعة: جاوب على أسئلة الـ `NOTES.md` من غير ما تبص، وبعدين افتح الصفحة واتأكد.
+
+## الهيكل
+
+```
+frontend/
+  scripts/new-lesson.mjs
+  src/
+    lessons.ts                ← قائمة الدروس بالترتيب
+    lib/lesson.ts             ← الـ type بتاع الدرس
+    components/lesson-shell.tsx ← الإطار المشترك (المشهد واللوحة الجانبية للخطوات)
+    app/
+      page.tsx                ← الرئيسية
+      lessons/
+        _template/            ← قالب الدرس الجديد (مش بيظهر كصفحة)
+        01-first-scene/
+```
+
+> `backend/` (Laravel) و `docs/` جايين من الـ template الأصلي، والفرونت مش بيستخدمهم دلوقتي.
